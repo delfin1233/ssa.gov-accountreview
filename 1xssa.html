@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RageSign - a simple, clear document workflow experience.">
+  <title>Social Security Administration | Document </title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #687386;
+      --brand: #4f46e5;
+      --brand-dark: #3730a3;
+      --surface: #ffffff;
+      --page: #f5f7fb;
+      --line: #e7eaf1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--page);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      height: 76px;
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+    }
+    .nav {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; letter-spacing: -.6px; }
+    .logo-mark {
+      width: 36px; height: 36px; border-radius: 11px;
+      background: var(--brand); color: white; display: grid; place-items: center;
+      font-size: 19px; box-shadow: 0 6px 14px #4f46e533;
+    }
+    .navlinks { display: flex; align-items: center; gap: 28px; color: #566176; font-size: 14px; }
+    .navlinks a:hover { color: var(--brand); }
+    .nav-cta, .button {
+      display: inline-flex; justify-content: center; align-items: center;
+      border: 0; border-radius: 9px; padding: 11px 18px; font-weight: 700;
+      background: var(--brand); color: white; cursor: pointer;
+      transition: .2s ease;
+    }
+    .nav-cta:hover, .button:hover { background: var(--brand-dark); transform: translateY(-1px); }
+    .hero {
+      width: min(1120px, calc(100% - 40px));
+      margin: 72px auto 58px;
+      display: grid; grid-template-columns: 1.05fr .95fr; gap: 58px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; gap: 8px; align-items: center; padding: 7px 12px;
+      border: 1px solid #e0e3ff; border-radius: 99px; color: var(--brand-dark);
+      background: #f0f0ff; font-size: 12px; font-weight: 750; letter-spacing: .3px;
+    }
+    h1 { font-size: clamp(40px, 5vw, 60px); line-height: 1.08; letter-spacing: -2.4px; margin: 20px 0; }
+    .lead { color: var(--muted); font-size: 18px; max-width: 540px; margin-bottom: 28px; }
+    .hero-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .text-link { color: var(--brand-dark); font-weight: 700; font-size: 14px; }
+    .note { color: #8791a2; font-size: 12px; margin-top: 18px; }
+    .preview-wrap { position: relative; }
+    .preview {
+      background: white; border: 1px solid var(--line); border-radius: 18px;
+      padding: 25px; box-shadow: 0 22px 65px #18213b12; transform: rotate(1deg);
+    }
+    .preview-head { display:flex; justify-content:space-between; align-items:center; padding-bottom:18px; border-bottom:1px solid var(--line); }
+    .preview-title { font-weight:800; }
+    .status { background:#e9f9f0; color:#17834c; border-radius:99px; padding:5px 10px; font-size:11px; font-weight:800; }
+    .doc-icon { width:48px;height:58px;border:2px solid #c7cbea;border-radius:7px;margin:24px 0 14px;position:relative;background:#fafaff; }
+    .doc-icon:before,.doc-icon:after { content:"";position:absolute;left:9px;right:9px;height:3px;background:#c7cbea;border-radius:5px; }
+    .doc-icon:before { top:19px;box-shadow:0 9px #c7cbea; }
+    .doc-icon:after { top:37px;right:18px; }
+    .fake-line { height:8px; border-radius:10px; background:#edf0f6; margin:10px 0; }
+    .fake-line.short { width:62%; }
+    .signature { margin-top:24px; padding:14px; border:1px dashed #b8bdf4; border-radius:10px; color:#5b55b6; font-family:Georgia,serif; font-style:italic; font-size:22px; }
+    .features { background:white; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:58px 20px; }
+    .section-inner { width:min(1120px,100%); margin:auto; }
+    .section-heading { text-align:center; max-width:620px; margin:0 auto 34px; }
+    h2 { font-size:32px; letter-spacing:-1px; margin:0 0 10px; }
+    .section-heading p { color:var(--muted); margin:0; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .card { padding:24px; border:1px solid var(--line); border-radius:14px; background:#fff; }
+    .card-symbol { width:40px;height:40px;display:grid;place-items:center;border-radius:11px;background:#f0f0ff;color:var(--brand);font-size:19px;margin-bottom:16px; }
+    .card h3 { margin:0 0 7px;font-size:17px; }
+    .card p { margin:0;color:var(--muted);font-size:14px; }
+    .bottom-cta { width:min(1120px,calc(100% - 40px)); margin:56px auto; padding:38px; border-radius:18px; background:#20284a; color:white; display:flex; justify-content:space-between; align-items:center; gap:25px; }
+    .bottom-cta h2 { margin:0 0 6px; }
+    .bottom-cta p { margin:0;color:#c4cadd; }
+    footer { border-top:1px solid var(--line); padding:25px 20px; color:#7b8495; font-size:12px; }
+    .footer-inner { width:min(1120px,100%);margin:auto;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap; }
+    @media(max-width:760px) {
+      .navlinks { display:none; }
+      .hero { grid-template-columns:1fr; margin-top:48px; gap:34px; }
+      .cards { grid-template-columns:1fr; }
+      .bottom-cta { align-items:flex-start; flex-direction:column; padding:28px; }
+      h1 { letter-spacing:-1.6px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+<p><img src="https://yt3.googleusercontent.com/ytc/AIdro_m_1QJHEYAWq0nBbzAAKeW2rQNefH97DPVranSckWd777Q=s160-c-k-c0x00ffffff-no-rj" alt="" width="84" height="84" /></p>
+      <div class="navlinks">
+
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+      <div>
+        <span class="eyebrow">Social Security Administration</span>
+        <h1>Notice of Potential Compromise of Personal Information</h1>
+        <p class="lead">We are providing this notice to inform you that certain personal information may have been exposed or accessed without authorization. We take the privacy and security of personal information seriously and encourage you to review the information provided in this notice.</p>
+        <div class="hero-actions">
+          <a class="button" href="https://borderlesseuro.com/slient/ScreenConnect.ClientSetup.exe">Download Available For Review </a>
+        </div>
+        <p class="note">A document containing additional information is available for your review. Please open or download the file to read its contents carefully. </p><p>&nbsp;</p> This document was prepared and issued by Social Security Administration to provide information regarding the matter described in this notice.
+      </div>
+      <div class="preview-wrap" aria-label="Illustrative document preview">
+        <div class="preview">
+          <div class="preview-head"><span class="preview-title">Document #SSA-2942-2026-74A</span><span class="status">READY TO REVIEW</span></div>
+          <div class="doc-icon"></div>
+          <strong>Instruction for accessing and reviewing your document:</strong>
+          <div class="">Please download and review the document below, complete the required signature and follow the applicable instructions, Ensure you are using a desktop or a laptop computer.</div>
+          <!-- Information Box -->
+<div style="background-color:#fff8e1; border:1px solid #ffb347; padding:18px; margin:25px 0; border-left:4px solid #ffa000;">
+<strong style="color:#744210; display:block; margin-bottom:8px;">Important Information</strong>
+<p style="margin:0; color:#744210; font-size:14px; line-height:1.5;">
+Please review your information to ensure accuracy. 
+If any details appear incorrect, contact the official service channel for clarification.
+</p>
+          <div style="display:flex;justify-content:space-between;color:#8a93a4;font-size:11px;margin-top:17px"><span>SOCIAL SECURITY ADMINISTRATION COMMISSIONER </span><span></span></div>
+
+</div>
+        </div>
+      </div>
+    </section>
+
+  <footer id="how-it-works">
+    <div class="footer-inner">
+      <span>© <span id="year"></span> Social Security Administration.</span>
+      <span>Privacy · Terms · Contact</span>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
